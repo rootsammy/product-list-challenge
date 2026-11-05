@@ -73,7 +73,7 @@
     margin-bottom: -8px;
 }
 
-.card #addToCart {
+.card .addToCart {
     position: absolute;
     width: 50%;
     padding: 7px 15px;
@@ -82,27 +82,26 @@
     color: var(--dark-grey);
     font-weight: 600;
     left: 50%;
-    bottom: 27%;
+    bottom: 25%;
     transform: translateX(-50%);
     background-color: #fff;
 }
 
-.card #addToCart:hover {
+.card .addToCart:hover {
     background-color: var(--red);
     color: white;
     cursor: pointer;
 }
 
-.card #addToCart:hover i {
+.card .addToCart:hover i {
     color: white;
 }
 
-.card #addToCart i {
+.card .addToCart i {
     color: var(--grey);
 }
 
-#addToCartInput {
-    display: flex;
+.addToCartInput {
     justify-content: space-between;
     align-items: center;
     color: #fff;
@@ -113,13 +112,14 @@
     border: 1px solid var(--grey);
     font-weight: 600;
     left: 50%;
-    bottom: 27%;
+    bottom: 24%;
     transform: translateX(-50%);
     position: absolute;
+    display: none;
 }
 
 
-#addToCartInput img {
+.addToCartInput img {
     width: 8px;
     height: 8px;
     padding: 4px;
@@ -127,11 +127,11 @@
     border-radius: 50%;
 }
 
-#addToCartInput img:hover {
+.addToCartInput img:hover {
     cursor: pointer;
 }
 
-#addToCartInput img:active {
+.addToCartInput img:active {
     transform: scale(1.07);
 }
 
@@ -159,6 +159,7 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
+    display: none;
 }
 
 .cart-section .cart-details .unempty-cart .item-card {
@@ -247,4 +248,15 @@
     background-color: var(--red);
     margin-bottom: 0;
     color: white;
+}
+
+@media (max-width: 575px) {
+    .main {
+        grid-template-columns: 1fr;
+        padding: 5px;
+    }
+
+    .cards-section {
+        grid-template-columns: 1fr;
+    }
 }
