@@ -25,7 +25,12 @@
           <p class="sub-title">Waffle</p>
           <p class="card-title">Waffle with Berries</p>
           <p class="price">$6.50</p>
-          <button><i class="fa-solid fa-cart-shopping"></i> Add to Cart</button>
+          <button id="addToCartInput">
+            <span id="decrementBtn"><img src="./assets/images/icon-decrement-quantity.svg" alt="decrement"></span>
+            <span id="itemQty">1</span>
+            <span id="incrementBtn"><img src="./assets/images/icon-increment-quantity.svg" alt="increment"></span>
+          </button>
+          <button id="addToCart"><i class="fa-solid fa-cart-shopping"></i> Add to Cart </button>
         </div>
 
         <div class="card">
@@ -73,67 +78,74 @@
     <div class="cart-section">
       <h1 class="title">Your Cart (1)</h1>
       <div class="cart-details">
-        <div class="empty-cart">
+        <div class="empty-cart" style="display: none;">
           <img src="./assets/images/illustration-empty-cart.svg" alt="empty cart">
-          <p>Your cart items will appear here</p>
+          <p>Your added items will appear here</p>
         </div>
+        <div class="unempty-cart">
+          <div class="item-card">
+            <div class="details">
+              <p class="title">Classic Tiramisu</p>
+              <div class="item-card-info">
+                <p class="qty">2x</p>
+                <p class="price">@ $5.50</p>
+                <p class="tot-price">$11.00</p>
+              </div>
+            </div>
+            <div class="x-icon">
+              <img src="./assets/images/icon-remove-item.svg" alt="Remove Item Icon">
+            </div>
+          </div>
+
+          <div class="item-card">
+            <div class="details">
+              <p class="title">Classic Tiramisu</p>
+              <div class="item-card-info">
+                <p class="qty">2x</p>
+                <p class="price">@ $5.50</p>
+                <p class="tot-price">$11.00</p>
+              </div>
+            </div>
+            <div class="x-icon">
+              <img src="./assets/images/icon-remove-item.svg" alt="Remove Item Icon">
+            </div>
+          </div>
+
+          <div class="item-card">
+            <div class="details">
+              <p class="title">Classic Tiramisu</p>
+              <div class="item-card-info">
+                <p class="qty">2x</p>
+                <p class="price">@ $5.50</p>
+                <p class="tot-price">$11.00</p>
+              </div>
+            </div>
+            <div class="x-icon">
+              <img src="./assets/images/icon-remove-item.svg" alt="Remove Item Icon">
+            </div>
+          </div>
+
+          <div class="footer-text">
+            <p class="text">Order Total</p>
+            <p class="total-price">$33.00</p>
+          </div>
+
+          <button class="confirm-btn">Confirm Order</button>
+        </div>
+
+        
       </div>
     </div>
   </div>
 
-  <!-- Desserts
-
-  Waffle with Berries
-  Waffle
-  
-  Add to Cart
-
-  Vanilla Bean Crème Brûlée
-  Crème Brûlée
-  7.00
-  Add to Cart
-
-  Macaron Mix of Five
-  Macaron
-  8.00
-  Add to Cart
-
-  Classic Tiramisu
-  Tiramisu
-  5.50
-  Add to Cart
-
-  Pistachio Baklava
-  Baklava
-  4.00
-  Add to Cart
-
-  Lemon Meringue Pie
-  Pie
-  5.00
-  Add to Cart
-
-  Red Velvet Cake
-  Cake
-  4.50
-  Add to Cart
-
-  Salted Caramel Brownie
-  Brownie
-  4.50
-  Add to Cart
-
-  Vanilla Panna Cotta
-  Panna Cotta
-  6.50
-  Add to Cart
-
-  Your Cart ( Quantity )
-  Your added items will appear here -->
 
   <footer class="attribution">
     Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
+    Coded by <a href="#">Sammy Codes</a>.
   </footer>
+
+  <!-- -->
+
+  <script src="script.js"></script>
 </body>
 </html>
