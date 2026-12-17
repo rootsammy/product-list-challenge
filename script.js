@@ -4,7 +4,11 @@ let decrementBtn = document.getElementById("decrementBtn");
 let incrementBtn = document.getElementById("incrementBtn");
 let qty = document.getElementById("itemQty");
 let cardDiv = document.querySelector(".cards-section");
-let cartContent = document.querySelector(".unempty-cart");
+let cartFilled = document.querySelector(".unempty-cart");
+let cartEmpty = document.querySelector(".empty-cart");
+let cartContent = document.getElementById("cartDetails");
+let totalPrice = document.querySelector(".total-price");
+let totalOrder = 0;
 
 let products = [
     {
@@ -108,7 +112,14 @@ products.forEach((prod) => {
         
 
         addToCartBtn.addEventListener("click", function() {
-            let product = {
+            this.style.display = "none";
+            prod.qty += 1;
+            addToCartInput.style.display = "flex";
+            cartContent.style.display = "flex";
+            document.querySelector(".empty-cart").style.display = "none";
+            card.querySelector(".itemQty").textContent = prod.qty;
+
+            let products = {
                 id: prod.id,
                 imgUrl: prod.imgUrl,
                 subTitle: prod.subTitle,
@@ -116,45 +127,75 @@ products.forEach((prod) => {
                 price: prod.price,
                 qty: prod.qty,
             }
-            cartItems.push(product);
-            console.log(cartItems);
-            this.style.display = "none";
+
+            cartItems.push(products);
+            // console.log(cartItems);
+            localStorage.setItem("cart", JSON.stringify(cartItems));
+        });
+
+        cartItems = JSON.parse(localStorage.getItem("cart")) || [];
+        console.log(cartItems);
+
+        incrementBtn.addEventListener("click", function() {
+            // console.log("Increment", cartItems)
             prod.qty += 1;
-            addToCartInput.style.display = "flex";
+            cartItems.find((item) => prod.id === item.id).qty = prod.qty
             card.querySelector(".itemQty").textContent = prod.qty;
         });
 
-        incrementBtn.addEventListener("click", function() {
-            prod.qty += 1;
-            card.querySelector(".itemQty").textContent = prod.qty;
-        })
-
         decrementBtn.addEventListener("click", function() {
+            // console.log("Increment", cartItems)
             prod.qty -= 1;
+            cartItems.find((item) => prod.id === item.id).qty = prod.qty
             card.querySelector(".itemQty").textContent = prod.qty;
-        })
+        });
 
+        
         cardDiv.appendChild(card);
     
         
     });
 
+    
+
+
+
+
 cartItems.forEach((item) => {
-    const cartItem = createElement("div");
+    let cartItem = document.createElement('div');
     cartItem.className = 'item-card';
     cartItem.innerHTML = `<div class="details">
-              <p class="title">${item.cardTitle}</p>
-              <div class="item-card-info">
-                <p class="qty">${item.qty}x</p>
-                <p class="price">@ $${item.price}</p>
-                <p class="tot-price">$${item.qty * item.price}</p>
-              </div>
-            </div>
-            <div class="x-icon">
-              <img src="./assets/images/icon-remove-item.svg" alt="Remove Item Icon">
+               <div class="wrap">
+                 <p class="title">${item.subTitle}</p>
+                  <div class="item-card-info">
+                   <p class="qty">${item.qty}x</p>
+                    <p class="price">@ $${item.price}</p>
+                    <p class="tot-price">$${item.price * item.qty}</p>
+                   </div>
+               </div>
+               <div class="x-icon">
+                   <img src="./assets/images/icon-remove-item.svg" alt="Remove Item Icon">
+               </div>
             </div>`;
-    cartContent.appendChild(cartItem);
-})
+
+            totalOrder += item.price * item.qty;
+
+            
+    
+            
+            if(cartItems.length === 0) {
+                cartEmpty.style.display = "flex";
+            } else {
+                cartFilled.style.display = "flex";
+                cartContent.appendChild(cartItem);
+            }
+            cartFilled.prepend(cartItem);
+    
+});
+
+totalPrice.textContent = "$" + totalOrder;
+
+
 
 
 

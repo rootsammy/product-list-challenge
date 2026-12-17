@@ -30,6 +30,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     gap: 5px;
+    place-items: center;
 }
 
 .cards-section .card {
@@ -141,7 +142,7 @@
 }
 
 .cart-section .cart-details .empty-cart{
-    display: flex;
+    display: none;
     flex-direction: column;
     justify-content: center;
     text-align: center;
@@ -156,28 +157,47 @@
 }
 
 .cart-section .cart-details .unempty-cart {
-    display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 5px;
     display: none;
+    width: 100%;
+    justify-content: space-between;
 }
 
 .cart-section .cart-details .unempty-cart .item-card {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-direction: column;
+    padding: -5px;
+    width: 100% !important;
+    box-sizing: border-box;
+}
+
+.cart-section .cart-details .unempty-cart .item-card .details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.cart-section .cart-details .unempty-cart .item-card .details .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: -20em;
 }
 
 .item-card .details > .title {
     color: var(--dark-grey);
     font-weight: 700;
     font-size: 16px;
-    margin-bottom: -15px;
+    margin-bottom: 0px;
 }
 
 .item-card .details .item-card-info {
     display: flex;
     gap: 15px;
+    margin-top: -25px;
 }
 
 .item-card-info .qty {
@@ -215,6 +235,7 @@
 .unempty-cart .footer-text {
     display: flex;
     justify-content: space-between;
+    width: 100%;
 }
 
 .footer-text .text {
@@ -254,6 +275,7 @@
     .main {
         grid-template-columns: 1fr;
         padding: 5px;
+        place-items: center;
     }
 
     .cards-section {
